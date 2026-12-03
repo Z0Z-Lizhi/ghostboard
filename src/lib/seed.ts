@@ -15,7 +15,7 @@ const BOARDS = [
 const POSTS: Record<string, { title: string; body: string; by: string }[]> = {
   market: [
     { title: "出高数教材（同济第七版）", body: "九成新，没写笔记，20 元，宿舍楼下自取。", by: "alice" },
-    { title: "收一辆二手自行车", body: "预算 150 以内，能骑就行，最好在崂山校区交易。", by: "bob" },
+    { title: "收一辆二手自行车", body: "预算 150 以内，能骑就行，最好在主校区交易。", by: "bob" },
     { title: "毕业清仓：台灯、风扇、收纳箱", body: "打包 50 元，周末前出完。", by: "alice" },
   ],
   carpool: [
