@@ -20,17 +20,23 @@ export default function PasswordForm({ next }: { next: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-sm space-y-3">
+    <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4">
       <label className="block">
-        <span className="dim">当前密码</span>
+        <span className="field-label">当前密码</span>
         <input name="current" type="password" autoComplete="current-password" required />
       </label>
       <label className="block">
-        <span className="dim">新密码（至少 8 位）</span>
+        <span className="field-label">新密码（至少 8 位）</span>
         <input name="next" type="password" autoComplete="new-password" required minLength={8} />
       </label>
-      {error && <p role="alert" className="amber">! {error}</p>}
-      <button className="btn" disabled={busy}>[ 修改密码 ]</button>
+      {error && (
+        <p role="alert" className="amber text-sm">
+          ! ERROR: {error}
+        </p>
+      )}
+      <button className="btn" disabled={busy}>
+        [ 修改密码 ]
+      </button>
     </form>
   );
 }

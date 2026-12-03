@@ -47,7 +47,11 @@ export default function ModButtons({
             [{LABEL[a]}]
           </button>
         ))}
-      {error && <span className="amber" role="alert">{error}</span>}
+      {error && (
+        <span className="amber" role="alert">
+          {error}
+        </span>
+      )}
     </span>
   );
 }

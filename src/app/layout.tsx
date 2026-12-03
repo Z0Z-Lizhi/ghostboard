@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import Banner from "@/components/Banner";
 import LogoutButton from "@/components/LogoutButton";
 import { isModerator } from "@/lib/auth";
 import { currentUser } from "@/lib/session";
@@ -19,20 +20,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* term-shell: full-viewport column. term-window: centered, responsive, flex column whose main grows. */}
         <div className="term-shell">
           <div className="term-window">
-            <header className="shrink-0 border-b border-term-line px-3 py-2 sm:px-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <Link href="/" className="amber text-lg font-bold">
-                  GHOSTBOARD v1.0
-                </Link>
-                <span className="dim text-sm">dial-up... CONNECTED 56K</span>
+            <header className="shrink-0 px-3 sm:px-6">
+              <Banner />
+              <div className="statusbar">
+                <Link href="/">GHOSTBOARD v1.0</Link>
+                <span>
+                  <span className="led" aria-hidden>
+                    ●
+                  </span>
+                  dial-up... CONNECTED 56K
+                </span>
               </div>
-              <nav className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <nav className="navbar" aria-label="主导航">
                 <Link href="/">[首页]</Link>
-                <form action="/search" className="flex gap-2 flex-1 min-w-[10rem] max-w-xs">
+                <form action="/search" className="search" role="search">
                   <input name="q" placeholder="搜索 / SEARCH" aria-label="搜索" maxLength={100} />
                   <button className="btn">[GO]</button>
                 </form>
-                <span className="ml-auto flex flex-wrap items-center gap-3">
+                <span className="user">
                   {user ? (
                     <>
                       <span>
@@ -50,15 +55,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   )}
                 </span>
               </nav>
+              {user?.must_change_password ? (
+                <div className="alert-bar" role="alert">
+                  ! 你仍在使用演示密码。请 <Link href="/account/password">[立即修改]</Link>
+                </div>
+              ) : null}
             </header>
-            {user?.must_change_password ? (
-              <div className="shrink-0 amber px-3 sm:px-6 py-2 border-b border-term-line" role="alert">
-                ! 你仍在使用演示密码。请 <Link href="/account/password">立即修改</Link>。
-              </div>
-            ) : null}
-            <main className="term-main px-3 py-4 sm:px-6">{children}</main>
-            <footer className="shrink-0 border-t border-term-line px-3 sm:px-6 py-3 dim text-xs">
-              GHOSTBOARD · Kiroween 2026 · Resurrection
+            <main className="term-main px-3 py-5 sm:px-6">{children}</main>
+            <footer className="site-footer shrink-0 border-t border-term-line px-3 sm:px-6 py-3">
+              <span>GHOSTBOARD · Kiroween 2026 · Resurrection</span>
+              <span aria-hidden>── EOF ──</span>
             </footer>
           </div>
         </div>
