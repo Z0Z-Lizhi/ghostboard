@@ -44,9 +44,15 @@ export default function ReplyForm({
   return (
     <form onSubmit={onSubmit} className="space-y-2 mt-2">
       <textarea name="body" required maxLength={5000} rows={compact ? 3 : 4} aria-label={label} placeholder="> _" />
-      {error && <p role="alert" className="amber">! {error}</p>}
+      {error && (
+        <p role="alert" className="amber text-sm">
+          ! ERROR: {error}
+        </p>
+      )}
       <div className="flex gap-2">
-        <button className="btn" disabled={busy}>[发送]</button>
+        <button className="btn" disabled={busy}>
+          [发送]
+        </button>
         {compact && (
           <button type="button" className="btn" onClick={() => setOpen(false)}>
             [取消]

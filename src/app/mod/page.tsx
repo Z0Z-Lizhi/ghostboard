@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ModButtons from "@/components/ModButtons";
+import Panel from "@/components/Panel";
 import ResolveButton from "@/components/ResolveButton";
 import { isModerator } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -12,7 +13,13 @@ export const dynamic = "force-dynamic";
 export default function ModPage() {
   const user = requireUserPage("/mod");
   if (!isModerator(user)) {
-    return <p className="amber" role="alert">403 ACCESS DENIED：需要版主权限。</p>;
+    return (
+      <Panel title="403 ACCESS DENIED" level={1} id="denied" tone="amber">
+        <p className="amber" role="alert">
+          403 ACCESS DENIED：需要版主权限。
+        </p>
+      </Panel>
+    );
   }
   const db = getDb();
   const reports = listOpenReports(db);
@@ -20,56 +27,65 @@ export default function ModPage() {
   const log = listLog(db);
 
   return (
-    <div className="space-y-8">
-      <section>
-        <h1 className="amber mb-2">== 待处理举报 ({reports.length}) ==</h1>
-        {reports.length === 0 && <p className="dim">-- 没有待处理举报 --</p>}
-        <ul className="space-y-3">
+    <div className="space-y-4">
+      <p className="t-meta">SYSOP CONSOLE · 版主后台</p>
+      <Panel title="待处理举报 REPORTS" level={1} id="reports" tone="amber" extra={`${reports.length} 条`}>
+        {reports.length === 0 && <p className="empty">-- 没有待处理举报 --</p>}
+        <ul className="dir-list">
           {reports.map((r) => (
-            <li key={r.id} className="border border-term-line p-2 space-y-1">
+            <li key={r.id} className="dir-row space-y-1 py-2">
               <p>
+                <span className="dir-no">#{r.id} </span>
                 <Link href={`/p/${r.post_id}`}>{r.post_title}</Link>
-                {r.post_hidden ? <span className="amber"> [已隐藏]</span> : null}
+                {r.post_hidden ? <span className="tag"> [已隐藏]</span> : null}
               </p>
-              <p className="text-sm dim">
-                举报人 {r.reporter ?? "系统过滤"} | {fmtTime(r.created_at)}
+              <p className="t-meta">
+                举报人 {r.reporter ?? "系统过滤"} · {fmtTime(r.created_at)}
               </p>
-              <p className="break-words">原因：{r.reason}</p>
-              <div className="flex flex-wrap gap-2">
-                <ModButtons postId={r.post_id} state={{ hidden: !!r.post_hidden, pinned: false, featured: false }} only={["hide", "unhide"]} />
+              <p className="t-body">原因：{r.reason}</p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <ModButtons
+                  postId={r.post_id}
+                  state={{ hidden: !!r.post_hidden, pinned: false, featured: false }}
+                  only={["hide", "unhide"]}
+                />
                 <ResolveButton reportId={r.id} />
               </div>
             </li>
           ))}
         </ul>
-      </section>
+      </Panel>
 
-      <section>
-        <h2 className="amber mb-2">== 已隐藏帖子 ({hidden.length}) ==</h2>
-        {hidden.length === 0 && <p className="dim">-- 无 --</p>}
-        <ul className="space-y-2">
+      <Panel title="已隐藏帖子 HIDDEN" id="hidden" extra={`${hidden.length} 帖`}>
+        {hidden.length === 0 && <p className="empty">-- 无 --</p>}
+        <ul className="dir-list">
           {hidden.map((p) => (
-            <li key={p.id} className="flex flex-wrap items-center gap-2">
+            <li key={p.id} className="dir-row flex flex-wrap items-center gap-2">
+              <span className="dir-no">#{p.id}</span>
               <Link href={`/p/${p.id}`}>{p.title}</Link>
               <ModButtons postId={p.id} state={{ hidden: true, pinned: false, featured: false }} only={["unhide"]} />
             </li>
           ))}
         </ul>
-      </section>
+      </Panel>
 
-      <section>
-        <h2 className="amber mb-2">== 操作日志 LOG ==</h2>
-        {log.length === 0 && <p className="dim">-- 无 --</p>}
-        <ul className="text-sm space-y-1">
+      <Panel title="操作日志 LOG" id="log">
+        {log.length === 0 && <p className="empty">-- 无 --</p>}
+        <ul className="dir-list">
           {log.map((l) => (
-            <li key={l.id} className="break-words">
+            <li key={l.id} className="log-line">
               <span className="dim">{fmtTime(l.created_at)}</span> {l.actor} <span className="amber">{l.action}</span>
-              {l.post_id ? <> <Link href={`/p/${l.post_id}`}>#{l.post_id}</Link></> : null}
+              {l.post_id ? (
+                <>
+                  {" "}
+                  <Link href={`/p/${l.post_id}`}>#{l.post_id}</Link>
+                </>
+              ) : null}
               {l.detail ? <span className="dim"> {l.detail}</span> : null}
             </li>
           ))}
         </ul>
-      </section>
+      </Panel>
     </div>
   );
 }

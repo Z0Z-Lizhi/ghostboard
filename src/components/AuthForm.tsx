@@ -24,17 +24,29 @@ export default function AuthForm({ mode, next }: { mode: "login" | "register"; n
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-sm space-y-3">
+    <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4">
       <label className="block">
-        <span className="dim">用户名 / USERNAME</span>
+        <span className="field-label">用户名 / USERNAME</span>
         <input name="username" autoComplete="username" required maxLength={40} autoFocus />
       </label>
       <label className="block">
-        <span className="dim">密码 / PASSWORD</span>
-        <input name="password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required maxLength={200} />
+        <span className="field-label">密码 / PASSWORD</span>
+        <input
+          name="password"
+          type="password"
+          autoComplete={mode === "login" ? "current-password" : "new-password"}
+          required
+          maxLength={200}
+        />
       </label>
-      {error && <p role="alert" className="amber">! {error}</p>}
-      <button className="btn" disabled={busy}>{busy ? "CONNECTING..." : mode === "login" ? "[ 登录 LOGIN ]" : "[ 注册 REGISTER ]"}</button>
+      {error && (
+        <p role="alert" className="amber text-sm">
+          ! ERROR: {error}
+        </p>
+      )}
+      <button className="btn" disabled={busy}>
+        {busy ? "CONNECTING..." : mode === "login" ? "[ 登录 LOGIN ]" : "[ 注册 REGISTER ]"}
+      </button>
     </form>
   );
 }

@@ -20,7 +20,11 @@ export default function ReportButton({ postId }: { postId: number }) {
       >
         [举报]
       </button>
-      {msg && <span className="amber ml-2" role="status">{msg}</span>}
+      {msg && (
+        <span className="amber ml-2" role="status">
+          {msg}
+        </span>
+      )}
     </span>
   );
 }

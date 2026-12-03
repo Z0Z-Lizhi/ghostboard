@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import Panel from "@/components/Panel";
 import PostForm from "@/components/PostForm";
 import { getDb } from "@/lib/db";
 import { getBoard } from "@/lib/posts";
@@ -13,8 +15,12 @@ export default function NewPostPage({ searchParams }: { searchParams: { board?: 
   if (!board) notFound();
   return (
     <div className="space-y-4">
-      <h1 className="amber">== 发帖 @ {board.name} ==</h1>
-      <PostForm board={board.slug} />
+      <p className="t-meta">
+        <Link href="/">首页</Link> / <Link href={`/b/${board.slug}`}>{board.name}</Link> / 发帖
+      </p>
+      <Panel title={`发帖 NEW POST @ ${board.name}`} level={1} id="new-post">
+        <PostForm board={board.slug} />
+      </Panel>
     </div>
   );
 }

@@ -22,17 +22,23 @@ export default function PostForm({ board }: { board: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
+    <form onSubmit={onSubmit} className="space-y-4">
       <label className="block">
-        <span className="dim">标题 (1–100)</span>
+        <span className="field-label">标题 (1–100)</span>
         <input name="title" required maxLength={100} autoFocus />
       </label>
       <label className="block">
-        <span className="dim">正文 (1–5000)</span>
+        <span className="field-label">正文 (1–5000)</span>
         <textarea name="body" required maxLength={5000} rows={10} />
       </label>
-      {error && <p role="alert" className="amber">! {error}</p>}
-      <button className="btn" disabled={busy}>{busy ? "SENDING..." : "[ 发布 POST ]"}</button>
+      {error && (
+        <p role="alert" className="amber text-sm">
+          ! ERROR: {error}
+        </p>
+      )}
+      <button className="btn" disabled={busy}>
+        {busy ? "SENDING..." : "[ 发布 POST ]"}
+      </button>
     </form>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Panel from "@/components/Panel";
 import PostRows from "@/components/PostRows";
 import { getDb } from "@/lib/db";
 import { fmtTime } from "@/lib/format";
@@ -22,34 +23,40 @@ export default function Home() {
     .all() as PostRow[];
 
   return (
-    <div className="space-y-8">
-      <section>
-        <p className="dim">ATDT 0532-GHOST ... CONNECT 56000</p>
-        <p className="amber cursor">欢迎来到 GHOSTBOARD —— 青岛大学校园公告板</p>
+    <div className="space-y-6">
+      <section className="t-meta space-y-0.5" aria-label="连接状态">
+        <p>ATDT 0532-GHOST ... CONNECT 56000</p>
+        <p className="amber cursor text-base">欢迎来到 GHOSTBOARD —— 青岛大学校园公告板</p>
       </section>
 
-      <section aria-labelledby="boards">
-        <h1 id="boards" className="amber mb-2">== 版块 BOARDS ==</h1>
-        <ul className="space-y-2">
+      <Panel title="版块 BOARDS" level={1} id="boards" extra={`${boards.length} 个版块`}>
+        <ul className="dir-list">
           {boards.map((b, i) => (
-            <li key={b.id} className="border border-term-line p-2">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <span className="dim">{String(i + 1).padStart(2, "0")}.</span>
-                <Link href={`/b/${b.slug}`} className="font-bold">{b.name}</Link>
-                <span className="dim text-sm">{b.description}</span>
-              </div>
-              <div className="text-sm dim mt-1">
-                帖子 <span className="text-term-fg">{b.post_count}</span> | 最新 <span className="text-term-fg">{fmtTime(b.last_post_at)}</span>
-              </div>
+            <li key={b.id} className="dir-row flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+              <span className="min-w-0 sm:flex-initial">
+                <span className="dir-no">{String(i + 1).padStart(2, "0")}. </span>
+                <Link href={`/b/${b.slug}`} className="font-bold">
+                  {b.name}
+                </Link>
+                <span className="t-meta"> — {b.description}</span>
+              </span>
+              <span
+                className="dir-leader hidden sm:block flex-1 min-w-[3ch] overflow-hidden whitespace-nowrap select-none"
+                aria-hidden
+              >
+                {".".repeat(300)}
+              </span>
+              <span className="t-meta shrink-0">
+                帖子 <span className="text-term-fg">{b.post_count}</span> | 最新 {fmtTime(b.last_post_at)}
+              </span>
             </li>
           ))}
         </ul>
-      </section>
+      </Panel>
 
-      <section aria-labelledby="hot">
-        <h2 id="hot" className="amber mb-2">== 热门帖子 HOT ==</h2>
+      <Panel title="热门帖子 HOT" id="hot" tone="amber">
         <PostRows posts={hot} showBoard />
-      </section>
+      </Panel>
     </div>
   );
 }
