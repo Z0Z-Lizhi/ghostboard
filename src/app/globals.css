@@ -5,7 +5,11 @@
 :root { color-scheme: dark; }
 
 html, body { background: #0a0f0a; }
+html, body { margin: 0; width: 100%; }
 body {
+  min-height: 100vh;   /* fallback for browsers without dvh */
+  min-height: 100dvh;
+  overflow-x: hidden;
   color: #33ff66;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
   text-shadow: 0 0 4px rgba(51, 255, 102, 0.35);
@@ -43,6 +47,37 @@ input::placeholder, textarea::placeholder { color: #1f8f3d; }
 .amber { color: #ffb000; text-shadow: 0 0 4px rgba(255, 176, 0, 0.35); }
 .dim { color: #1f8f3d; }
 .rule { border-top: 1px dashed #1d3a24; }
+
+/* Layout: a full-viewport shell holding one centered terminal window. */
+.term-shell {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 2.5vh 0;
+}
+.term-window {
+  box-sizing: border-box;
+  width: min(1120px, 95vw);
+  margin: 0 auto;
+  flex: 1 0 auto;          /* grow to the shell's height */
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #1d3a24;
+  box-shadow: 0 0 24px rgba(51, 255, 102, 0.08), inset 0 0 48px rgba(51, 255, 102, 0.03);
+}
+.term-main {
+  flex: 1 0 auto;          /* take all remaining height, pushing the footer to the bottom */
+  width: 100%;
+  min-width: 0;            /* allow long words to wrap instead of widening the window */
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .term-shell { padding: 2.5vw 0; } /* same gap as the 2.5vw side margins */
+}
 
 /* CRT scanlines. Never intercepts clicks. */
 .scanlines {
