@@ -26,7 +26,7 @@ export default function Home() {
     <div className="space-y-6">
       <section className="t-meta space-y-0.5" aria-label="连接状态">
         <p>ATDT 0532-GHOST ... CONNECT 56000</p>
-        <p className="amber cursor text-base">欢迎来到 GHOSTBOARD —— 青岛大学校园公告板</p>
+        <p className="amber cursor text-base">欢迎来到 GHOSTBOARD —— 清宜大学校园公告板</p>
       </section>
 
       <Panel title="版块 BOARDS" level={1} id="boards" extra={`${boards.length} 个版块`}>

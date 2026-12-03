@@ -25,7 +25,7 @@ export default function Banner() {
         ))}
       </div>
       <p className="banner-compact">▓▒░ GHOSTBOARD ░▒▓</p>
-      <p className="banner-sub">· 青岛大学校园公告板 · QDU CAMPUS BBS · RESURRECTED 2026 ·</p>
+      <p className="banner-sub">· 清宜大学校园公告板 · QINGYI CAMPUS BBS · RESURRECTED 2026 ·</p>
     </div>
   );
 }
