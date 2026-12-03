@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { background: #0a0f0a; }
+body {
+  color: #33ff66;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", "Sarasa Mono SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+  text-shadow: 0 0 4px rgba(51, 255, 102, 0.35);
+}
+
+a { color: #33ff66; text-decoration: none; }
+a:hover { color: #0a0f0a; background: #33ff66; text-shadow: none; }
+:focus-visible { outline: 2px solid #ffb000; outline-offset: 2px; }
+::selection { background: #33ff66; color: #0a0f0a; }
+
+input, textarea, select {
+  background: #0a0f0a;
+  color: #33ff66;
+  border: 1px solid #1d3a24;
+  padding: 0.4rem 0.6rem;
+  width: 100%;
+  font: inherit;
+  border-radius: 0;
+}
+input::placeholder, textarea::placeholder { color: #1f8f3d; }
+
+.btn {
+  border: 1px solid #33ff66;
+  background: transparent;
+  color: #33ff66;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+}
+.btn:hover { background: #33ff66; color: #0a0f0a; text-shadow: none; }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.btn-amber { border-color: #ffb000; color: #ffb000; }
+.btn-amber:hover { background: #ffb000; color: #0a0f0a; }
+
+.amber { color: #ffb000; text-shadow: 0 0 4px rgba(255, 176, 0, 0.35); }
+.dim { color: #1f8f3d; }
+.rule { border-top: 1px dashed #1d3a24; }
+
+/* CRT scanlines. Never intercepts clicks. */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.22) 3px);
+  animation: flicker 6s infinite;
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.cursor::after { content: "█"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.88; }
+  98% { opacity: 1; }
+  99% { opacity: 0.92; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanlines { animation: none; }
+  .cursor::after { animation: none; }
+}
