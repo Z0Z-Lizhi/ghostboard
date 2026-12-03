@@ -8,5 +8,5 @@
 - [x] 6. 搜索页（R5）。
 - [x] 7. 举报 + 版主后台（隐藏/置顶/加精/操作日志）（R4）+ 关键词过滤。
 - [x] 8. 视觉收尾：状态栏、扫描线、移动端适配；跑通全部测试、typecheck、lint、build。
-- [ ] 9. 部署：README（演示账号、一键启动）已完成 ✅；Vercel 部署需用户在自己的账号操作，见 design.md 已知风险。
-- [ ] 10. 演示视频与 Devpost 提交（仅用户可操作）。
+- [ ] 9. 部署：README（演示账号、一键启动）已完成 ✅；已在 Vercel 模式（`VERCEL=1`、只读项目目录）下本地验证通过 ✅；实际部署需用户在自己的 Vercel 账号操作，见 design.md 已知风险。
+- [ ] 10. 演示视频与 Devpost 提交。脚本 `docs/demo-script.md` 与提交文案 `docs/devpost.md` 已准备 ✅；录制、上传 YouTube、提交 Devpost 需用户操作。
