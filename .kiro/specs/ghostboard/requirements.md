@@ -1,7 +1,7 @@
 # Requirements: GhostBoard
 
 ## 项目简介
-GhostBoard 把 1990 年代拨号 BBS 复活成现代校园公告板：终端风格界面、主题帖（threaded posts）、版块与审核流程。用户是青岛大学学生，场景是校园二手、拼单、社团招新、课程讨论。Category: **Resurrection** (Kiroween 2026)。
+GhostBoard 把 1990 年代拨号 BBS 复活成现代校园公告板：终端风格界面、主题帖（threaded posts）、版块与审核流程。用户是清宜大学学生，场景是校园二手、拼单、社团招新、课程讨论。Category: **Resurrection** (Kiroween 2026)。
 
 ## 技术栈（固定）
 - Next.js 14 App Router + TypeScript（单仓库，前后端一体）

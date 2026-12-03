@@ -5,7 +5,7 @@
 **Tagline:** The 1990s dial-up BBS, resurrected as a campus bulletin board.
 
 ## Inspiration
-Before WeChat groups, campuses ran on BBS: green text on black, threaded boards, and sysops who kept order. Students at Qingdao University now trade textbooks, split delivery orders and recruit club members across scattered chat groups that bury everything within hours. GhostBoard brings back the BBS model, with boards, threads and moderation, in a form that works on a phone.
+Before WeChat groups, campuses ran on BBS: green text on black, threaded boards, and sysops who kept order. Students at Qingyi University now trade textbooks, split delivery orders and recruit club members across scattered chat groups that bury everything within hours. GhostBoard brings back the BBS model, with boards, threads and moderation, in a form that works on a phone.
 
 ## What it does
 - Five campus boards: second-hand market, group buying, club recruiting, course discussion, and a lounge

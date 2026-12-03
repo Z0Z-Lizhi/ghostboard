@@ -2,7 +2,7 @@
 
 > dial-up... CONNECTED 56K
 
-GhostBoard 把 1990 年代的拨号 BBS 复活成青岛大学校园公告板：终端风格界面、版块、嵌套回帖、举报与版主审核、搜索。
+GhostBoard 把 1990 年代的拨号 BBS 复活成清宜大学校园公告板：终端风格界面、版块、嵌套回帖、举报与版主审核、搜索。
 Kiroween 2026 参赛作品，类别 **Resurrection**。
 
 Spec 在 [`.kiro/specs/ghostboard/`](.kiro/specs/ghostboard/)（requirements / design / tasks），由 Kiro 按任务逐项实现。

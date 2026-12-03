@@ -8,7 +8,7 @@ import { currentUser } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "GHOSTBOARD v1.0",
-  description: "拨号 BBS 复活：青岛大学校园公告板",
+  description: "拨号 BBS 复活：清宜大学校园公告板",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
